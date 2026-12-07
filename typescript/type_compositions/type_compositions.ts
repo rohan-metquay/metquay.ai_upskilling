@@ -30,6 +30,10 @@ function req(url: string, method: httpmethod){
 req("www.google.com", "GET");
 
 type shape = {kind: "circle", radius: 2|5|9} | {kind: "square", edge: 4|5|9};
+type Shaped =
+  | { kind: "circle"; radius: number }
+  | { kind: "square"; side: number }
+  | { kind: "rect"; width: number; height: number };
 const sc: shape = {kind: "circle", radius: 2};
 const ss : shape = {kind: "square", edge: 9};
 const pi = 3.14159;
@@ -51,6 +55,11 @@ function isCat(pet: Cat | Dog): pet is Cat {
  return (pet as Cat).meow !== undefined;
 }
 
+function speak(pet: Cat | Dog) {
+  if (isCat(pet)) pet.meow();
+  else pet.bark();              
+}
+
 const cat: Cat = {
     meow(){
         console.log("Meowww!!");
@@ -69,6 +78,10 @@ const values = [1, null, 2, undefined, 3, "sss"];
 const nums = values.filter((v): v is number => v != null);
 console.log(nums);
 
+function assertString(v : unknown): asserts v is string{
+    if(typeof v !== "string") throw new Error("Not a String!");
+}
+
 let unk : any = JSON.parse('{ "x" : 1, "y : 2');
 let un: unknown = JSON.parse('{"x" : 44, "y" : 32');
 
@@ -80,4 +93,4 @@ function nev(msg: string): never{
     throw new Error(msg);
 }
 
-// let nev: never = "01"; //it can be declared, but value is never read
+// let nevr: never = "01"; //it can be declared, but value is never read
