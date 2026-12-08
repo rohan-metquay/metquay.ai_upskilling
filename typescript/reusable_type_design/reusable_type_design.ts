@@ -91,4 +91,8 @@ class Calc{
 }
 
 console.log(new Calc().add(2,3));
-   
+
+interface Product { id: number; name: string; price: number }
+// Unsafe: compiles, but nothing is actually checked
+const p = JSON.parse("body") as Product;
+//Here as indicates just a Promise, and not a check.
