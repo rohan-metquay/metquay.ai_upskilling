@@ -44,6 +44,9 @@ type picky = Pick<user, "name" | "id">;
 let pk: picky = {name: "ID1", id: "ID1"};
 type omit = Omit<user, "id">;
 let om: omit = {age: 29, name: "hehehe"};
+type T1 = Exclude<"a" | "b" | "c", "a">;      // "b" | "c"
+type T2 = NonNullable<string | null>;         // string
+
 // ---------------------
 
 interface Payable { pay(amount: number): void }
@@ -51,15 +54,41 @@ interface Payable { pay(amount: number): void }
 abstract class Account implements Payable {
  protected balance = 0;
  #pin: string; // runtime-private
+
  constructor(public readonly owner: string, pin: string) {
- this.#pin = pin;
+    this.#pin = pin;
  }
+ 
  abstract pay(amount: number): void;
- getBalance() { return this.balance; }
+ public getBalance() {
+    return this.balance;
+ }
+
 }
 
-class Savings extends Account {
- pay(amount: number) {
- this.balance -= amount; // OK: protected
- }
+class Savingss extends Account{
+    pay(amount: number): void{
+        this.balance -= amount;
+    }
 }
+
+
+//decorators
+function log(original: Function, context: ClassMethodDecoratorContext){
+    const fnName = String(context.name);
+    
+    return function(this: unknown, ...args: unknown[]){
+        console.log(`The function name is ${fnName} with the parameters:`, args);
+        return original.apply(this, args);
+    };
+}
+
+class Calc{
+    @log
+    add(a: number, b: number){
+        return a + b;
+    }
+}
+
+console.log(new Calc().add(2,3));
+   
