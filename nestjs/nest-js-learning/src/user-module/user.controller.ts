@@ -1,6 +1,7 @@
-import { Controller, Get, Param, Patch, Post, Put, Query } from '@nestjs/common';
+import { Body, Controller, Get, Header, HttpCode, Param, Patch, Post, Put, Query } from '@nestjs/common';
 import { UserService } from './user.service.js';
 import { User } from './user.model.js';
+import { UserDto } from './user.dto.js';
 
 @Controller("api/vi/users")
 export class UserController {
@@ -14,12 +15,15 @@ export class UserController {
   } 
 
   @Get(':id')
+  @HttpCode(200)                              //to explicitly set the status codes
   getUser(@Param('id') id: number): User{
     return this.userService.findOne(id);
   }
 
   @Post()
-  createUser(){
+  @HttpCode(201)
+  @Header('X-Custom-Key', 'key-value')        //set custom headers  
+  createUser(@Body() userDto: UserDto){
     //create a user 
   }
 
@@ -29,7 +33,7 @@ export class UserController {
   }
 
   @Patch(':id')
-  updateUserDetail(@Param('id') id: number){
+  updateUserDetail(@Body('name') name: string, @Param('id') id: number){
     //update details of the user of id
   }
 

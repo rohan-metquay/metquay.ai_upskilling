@@ -4,7 +4,7 @@ import { NotFoundError } from "rxjs";
 
 @Injectable()
 export class UserService{
-    private users: User[] = [ {'id': 1, 'name': 'rohan'}, {'id': 2, 'name': 'eva'}];
+    private users: User[] = [ {'id': 1, 'name': 'rohan', 'fullName': 'rohan-r'}, {'id': 2, 'name': 'eva', 'fullName': 'eva-l'}];
 
     findAll(): User[]{
         return this.users;
